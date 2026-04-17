@@ -1,0 +1,153 @@
+  <!-- NGX LOADER -->
+  <div class="ngxLoader" *ngIf="showLoader">
+    <ngx-ui-loader [hasProgressBar]="false"></ngx-ui-loader>
+  </div>
+
+  <div class="main_container">
+    <!-- Heading + Add Medicine Button -->
+    <div class="header-row">
+      <div class="title-container">
+        <h1 class="heading">Medicine Inventory</h1>
+        <p class="subheading">Manage your pharmaceutical stock</p>
+      </div>
+
+      <button mat-raised-button color="primary" (click)="openForm()">
+        <mat-icon>add</mat-icon> Add Medicine 
+      </button>
+    </div>
+
+    <!-- Search & Filter Box -->
+    <div class="card">
+      <h2 class="card-title">Search & Filter</h2>
+      <p class="card-subtitle">Find medicines by name, batch number, or category</p>
+      <div class="search-container">
+        <input
+          matInput
+          class="searchInput"
+          placeholder="Search medicines..."
+          (keyup)="applyFilter($event)"
+          #searchInput
+        />  
+         <mat-icon class="searchIcon">search</mat-icon>
+      </div>
+    </div>
+
+    <!-- Medicine List Box -->
+    <div class="card">
+      <h2 class="card-title">Medicine List</h2>
+      <p class="card-subtitle">{{ dataSource.length }} medicines found</p>
+
+      <table class="dataTable" mat-table [dataSource]="dataSource">
+        <!-- Name -->
+        <ng-container matColumnDef="medicineName">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let element">
+            <strong>{{ element.medicineName }}</strong><br />
+            <small class="supplier">{{ element.supplier }}</small>
+          </td>
+        </ng-container>
+
+        <!-- Batch Number -->
+        <ng-container matColumnDef="batchNumber">
+          <th mat-header-cell *matHeaderCellDef>Batch</th>
+          <td mat-cell *matCellDef="let element">{{ element.batchNumber }}</td>
+        </ng-container>
+
+        <!-- Category -->
+        <ng-container matColumnDef="category">
+          <th mat-header-cell *matHeaderCellDef>Category</th>
+          <td mat-cell *matCellDef="let element">{{ element.category }}</td>
+        </ng-container>
+
+        <!-- Stock Count -->
+        <ng-container matColumnDef="stockCount">
+          <th mat-header-cell *matHeaderCellDef>Stock</th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.stockCount }}
+            <mat-icon *ngIf="element.stockCount < 30" color="warn">warning</mat-icon>
+          </td>
+        </ng-container>
+
+        <!-- Price -->
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>Price</th>
+          <td mat-cell *matCellDef="let element">₹{{ element.price }}</td>
+        </ng-container>
+
+        <!-- Manufacturing Date -->
+        <ng-container matColumnDef="manufacturingDate">
+          <th mat-header-cell *matHeaderCellDef>Manufactured</th>
+          <td mat-cell *matCellDef="let element">{{ element.manufacturingDate | date: 'dd/MM/yyyy' }}</td>
+        </ng-container>
+
+        <!-- Expiry Date -->
+        <ng-container matColumnDef="expiryDate">
+          <th mat-header-cell *matHeaderCellDef>Expiry</th>
+          <td mat-cell *matCellDef="let element">
+            <span 
+              [ngClass]="{ 
+                'expiring-soon': isExpiringSoon(element.expiryDate), 
+                'expired': isExpired(element.expiryDate) 
+              }"
+            >
+              {{ element.expiryDate | date: 'dd/MM/yyyy' }}
+
+              <!-- Same Icon for both Expired & Expiring Soon -->
+              <mat-icon *ngIf="isExpiringSoon(element.expiryDate) || isExpired(element.expiryDate)" color="warn">
+                warning
+              </mat-icon>
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Description -->
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef>Description</th>
+          <td mat-cell *matCellDef="let element">{{ element.description }}</td>
+        </ng-container>
+
+        <!-- Status -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let element">
+            <span 
+              [ngClass]="{ 
+                'pill in-stock': element.stockCount > 30, 
+                'pill low-stock': element.stockCount > 0 && element.stockCount <= 30, 
+                'pill out-of-stock': element.stockCount === 0 
+              }">
+              {{ element.stockCount === 0 ? 'Out of Stock' : (element.stockCount > 30 ? 'In Stock' : 'Low Stock') }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Actions -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-icon-button color="primary" (click)="openForm(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Header & Row -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <!-- No Data -->
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" colspan="10" style="text-align: center">No Result Found</td>
+        </tr>
+      </table>
+
+      <!-- Pagination -->
+      <mat-paginator
+        [length]="totalLength"
+        class="pagination"
+        [pageSizeOptions]="[5, 10, 20]"
+        pageSize="10"
+        (page)="pageChange($event)"
+      ></mat-paginator>
+    </div>
+  </div>

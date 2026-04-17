@@ -1,0 +1,68 @@
+<div class="revenue-analytics">
+
+  <!-- Header -->
+  <div class="header-row">
+    <div class="title-block">
+      <h2 class="title">Revenue Analytics</h2>
+      <p class="subtitle">Track your pharmacy's financial performance</p>
+    </div>
+
+    <!-- Date Range Picker -->
+    <div class="date-picker">
+      <mat-date-range-input [rangePicker]="picker">
+        <input matStartDate placeholder="Start date" [(ngModel)]="startDate" (dateChange)="onStartDateChange($event)" />
+        <input matEndDate placeholder="End date" [(ngModel)]="endDate" [min]="startDate" (dateChange)="onEndDateChange($event)" />
+      </mat-date-range-input>
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-date-range-picker #picker></mat-date-range-picker>
+    </div>
+
+    <!-- Dropdown -->
+    <div class="dropdown">
+      <label for="metricType">Show:</label>
+      <select id="metricType" [(ngModel)]="selectedMetric" (change)="renderCharts()">
+        <option value="revenue">Revenue</option>
+        <option value="quantity">Quantity</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Top Metrics -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <p class="label">Total Revenue</p>
+      <h3 class="value text-green">₹{{ totalRevenue.toFixed(2) }}</h3>
+    </div>
+
+    <div class="metric-card">
+      <p class="label">Today's Revenue</p>
+      <h3 class="value text-blue">₹{{ todaysRevenue.toFixed(2) }}</h3>
+    </div>
+
+    <div class="metric-card">
+      <p class="label">Total Sales</p>
+      <h3 class="value">{{ totalSales }}</h3>
+    </div>
+
+    <div class="metric-card">
+      <p class="label">Average Sale</p>
+      <h3 class="value">₹{{ averageSale.toFixed(2) }}</h3>
+    </div>
+  </div>
+
+  <!-- Graphs Grid -->
+  <div class="charts-grid">
+    <div class="chart-container">
+      <canvas #dailyChart></canvas>
+    </div>
+    <div class="chart-container">
+      <canvas #medicineChart></canvas>
+    </div>
+    <div class="chart-container">
+      <canvas #pieChart></canvas>
+    </div>
+    
+  </div>
+</div>
+
+

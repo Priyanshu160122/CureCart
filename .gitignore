@@ -1,0 +1,10 @@
+# Angular cache
+medical-store/.angular/
+
+# Angular
+medical-store/node_modules/
+medical-store/dist/
+
+# Spring Boot
+medical-store-backend/target/
+*.log

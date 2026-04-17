@@ -1,0 +1,138 @@
+<div class="stock-alerts-wrapper">
+  <!-- Main Title -->
+  <h1 class="main-title">Stock Alerts</h1>
+  <p class="subtitle">Monitor medicines that need attention</p>
+
+  <!-- Summary Cards -->
+  <div class="summary-grid">
+    <!-- Critical -->
+    <div class="summary-card red pop-hover" (click)="goToMedicine('critical')">
+      <h3>Critical Alerts</h3>
+      <p class="count">{{ criticalAlerts.length }}</p>
+      <div class="summary-items">
+        <span class="summary-tag high">Out Of Stock</span>
+      </div>
+    </div>
+
+    <!-- Low Stock -->
+    <div class="summary-card yellow pop-hover" (click)="goToMedicine('lowStock')">
+      <h3>Low Stock</h3>
+      <p class="count">{{ lowStock.length }}</p>
+      <div class="summary-items">
+        <span class="summary-tag low">Low</span>
+      </div>
+    </div>
+
+    <!-- Expiring Soon -->
+    <div class="summary-card yellow pop-hover" (click)="goToMedicine('expiringSoon')">
+      <h3>Expiring Soon</h3>
+      <p class="count">{{ expiringSoon.length }}</p>
+      <div class="summary-items">
+        <span class="summary-tag medium">Expiring</span>
+      </div>
+    </div>
+
+    <!-- Expired -->
+    <div class="summary-card red pop-hover" (click)="goToMedicine('expiredItems')">
+      <h3>Expired</h3>
+      <p class="count">{{ expiredItems.length }}</p>
+      <div class="summary-items">
+        <span class="summary-tag expired">Expired</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Critical Alerts -->
+  <div *ngIf="criticalAlerts.length" class="section" id="critical">
+    <h2 class="section-title">Critical Alerts</h2>
+    <p class="section-subtitle">These issues require immediate attention</p>
+
+    <div
+      *ngFor="let med of criticalAlerts"
+      class="alert-card critical pop-hover"
+      (click)="goToMedicineByName(med.medicineName)"
+    >
+      <div>
+        <p class="med-name">{{ med.medicineName }}</p>
+        <p class="med-info">Stock: {{ med.stockCount }}</p>
+      </div>
+      <div class="alert-tag">
+        <span class="tag high">High</span>
+        <span class="date">{{ med.expiryDate | date: 'dd/MM/yyyy' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Low Stock Items -->
+  <div *ngIf="lowStock.length" class="section-box" id="lowStock">
+    <div class="section">
+      <h2 class="section-title">Low Stock Items</h2>
+      <p class="section-subtitle">Medicines below minimum stock levels</p>
+
+      <div
+        *ngFor="let med of lowStock"
+        class="stock-item pop-hover"
+        (click)="goToMedicineByName(med.medicineName)"
+      >
+        <div class="left">
+          <span class="icon">📦</span>
+          <div>
+            <p class="med-name">{{ med.medicineName }}</p>
+            <p class="med-info">Current: {{ med.stockCount }} | Minimum: 30</p>
+          </div>
+        </div>
+        <span class="tag low">Low Stock</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expiring Soon -->
+  <div *ngIf="expiringSoon.length" class="section-box" id="expiringSoon">
+    <div class="section">
+      <h2 class="section-title">Expiring Soon</h2>
+      <p class="section-subtitle">Medicines expiring within the next 60 days</p>
+
+      <div
+        *ngFor="let med of expiringSoon"
+        class="stock-item pop-hover"
+        (click)="goToMedicineByName(med.medicineName)"
+      >
+        <div class="left">
+          <span class="icon">⏰</span>
+          <div>
+            <p class="med-name">{{ med.medicineName }}</p>
+            <p class="med-info">Expires: {{ med.expiryDate | date: 'dd/MM/yyyy' }}</p>
+          </div>
+        </div>
+        <span class="tag medium">Expiring</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expired Items -->
+  <div *ngIf="expiredItems.length" class="section-box" id="expiredItems">
+    <div class="section">
+      <h2 class="section-title red-text">Expired Items</h2>
+      <p class="section-subtitle">Medicines that have already expired</p>
+
+      <div
+        *ngFor="let med of expiredItems"
+        class="alert-card expired pop-hover"
+        (click)="goToMedicineByName(med.medicineName)"
+      >
+        <div>
+          <p class="med-name">{{ med.medicineName }}</p>
+          <p class="med-info">Expired: {{ med.expiryDate | date: 'dd/MM/yyyy' }}</p>
+        </div>
+        <div class="alert-tag">
+          <span class="tag expired">Expired</span>
+          <a href="#" class="remove-link">Remove from stock</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+

@@ -1,0 +1,121 @@
+.form-container {
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  margin-bottom: 4px;
+}
+
+.subtext {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.row.triple .form-group {
+  flex: 1;
+}
+
+.row .form-group {
+  flex: 1;
+}
+
+/* Floating Label Inside Box */
+.floating-label {
+  position: relative;
+}
+
+.floating-label input,
+.floating-label textarea {
+  width: 100%;
+  padding: 14px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  background: none;
+}
+
+.floating-label label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 14px;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+/* Floating label animation */
+.floating-label input:focus + label,
+.floating-label input:not(:placeholder-shown) + label,
+.floating-label textarea:focus + label,
+.floating-label textarea:not(:placeholder-shown) + label {
+  top: 6px;
+  font-size: 11px;
+  color: #1e88e5;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+  gap: 12px;
+}
+
+.cancel-btn,
+.submit-btn {
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background-color: #f1f1f1;
+  color: #333;
+}
+
+.submit-btn {
+  background-color: #1e88e5;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background-color: #ddd;
+}
+
+.submit-btn:hover {
+  background-color: #1565c0;
+}
+
+/* Red label and border when invalid */
+.form-group.invalid label {
+  color: red !important;
+}
+
+.form-group.invalid input,
+.form-group.invalid textarea {
+  border-color: red !important;
+}

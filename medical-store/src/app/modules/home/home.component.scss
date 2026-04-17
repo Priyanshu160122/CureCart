@@ -1,0 +1,156 @@
+.drawer {
+  position: fixed;
+  height: 100vh;
+  width: 180px;
+  transition-timing-function: linear;
+  background-color: #1e88e5;
+}
+
+body {
+  overflow: hidden;
+}
+
+.drawer .header {
+  right: 0;
+  justify-content: space-between;
+}
+
+.menu-container {
+  padding: 8px;
+  display: flex;
+  margin: 8px;
+  flex-direction: column;
+}
+
+.menu-container .btn {
+  opacity: 0.9;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  padding: 4px;
+}
+
+.main.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+  height: 80px;
+}
+
+.main.contents {
+  height: calc(100vh - 88px);
+  overflow-x: hidden;
+}
+
+.main.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+.logo-header {
+  background-color: #1e88e5;
+}
+
+.menu-main {
+  height: 100%;
+  max-height: 85%;
+  overflow: hidden;
+  padding-top: 20px; /* Gap from top for icons */
+}
+
+/* Sidebar menu items - icon + text inline */
+.menu-main mat-nav-list a[mat-list-item] {
+  display: flex;
+  align-items: center; /* Vertical center */
+  margin-bottom: 12px;
+  border-radius: 4px;
+  line-height: 1.5;
+  padding: 6px 8px;
+  color: white !important; /* Force text white */
+  text-decoration: none;
+}
+
+/* Menu text */
+.menu-main mat-nav-list a[mat-list-item] span {
+  color: white !important;
+  font-weight: 500;
+}
+
+/* Menu icons (default, no forced color so custom colors can apply) */
+.menu-main mat-nav-list a[mat-list-item] mat-icon {
+  font-size: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* ✅ Custom sidebar icon colors */
+.icon-billing {
+  color: #ff9900 !important; /* Orange */
+}
+
+.icon-medicines {
+  color: #fff700 !important; /* Yellow */
+}
+
+.icon-revenue {
+  color: #00ff08 !important; /* Green */
+}
+
+.icon-alert {
+  color: #ff1100 !important; /* Red */
+}
+
+/* Active (selected) menu item */
+.active-link {
+  background-color: rgba(255, 255, 255, 0.1);
+  font-weight: bold !important; /* ✅ Bold effect for active menu */
+}
+
+.active-link span {
+  color: white !important;
+  font-weight: bold !important; /* ✅ Bold text */
+}
+
+/* ✅ Keep custom icon colors even when active */
+.active-link .icon-billing {
+  color: #ff9800 !important;
+}
+
+.active-link .icon-medicines {
+  color: #e600ff !important;
+}
+
+.active-link .icon-revenue {
+  color: #00ff08 !important;
+}
+
+.active-link .icon-alert {
+  color: #ff1101 !important;
+}
+
+/* Hover effect */
+.menu-main mat-nav-list a[mat-list-item]:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.menu-main mat-nav-list a[mat-list-item]:hover span {
+  color: white !important;
+}
+
+.userName {
+  display: none;
+}
+
+@media only screen and (max-width: 500px) {
+  .userName {
+    display: block;
+  }
+}
+
+.menu-icon {
+  font-size: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+}

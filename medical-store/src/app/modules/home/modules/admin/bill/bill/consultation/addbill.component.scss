@@ -1,0 +1,79 @@
+.billing-section {
+  background-color: #ffffff;
+  padding: 2rem 2rem 5.5rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.form-header {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #1f2937;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+.customer-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.billing-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.discount-gst-gap {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.form-field {
+  flex: 1;
+}
+
+.billing-summary {
+  margin-top: 1rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #1f2937;
+}
+
+button[mat-raised-button] {
+  margin-bottom: 0 !important;
+  margin-left: 25px;
+}
+
+:host {
+  display: block;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* ✅ Quantity field and error layout fix */
+.quantity-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Reserve space to avoid layout shifting */
+.quantity-wrapper .error-text {
+  min-height: 18px;
+  font-size: 12px;
+  color: #d32f2f;
+  font-weight: 500;
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: -8px;
+}
+ 

@@ -1,0 +1,104 @@
+<div class="billing-section">
+  <h2 class="form-header">🧾 Create New Bill</h2>
+
+  <form [formGroup]="billingForm" (ngSubmit)="submitBill()">
+    <!-- Customer Info -->
+    <div class="customer-row">
+      <mat-form-field appearance="fill" class="form-field">                   
+        <mat-label>Customer Name</mat-label>
+        <input matInput formControlName="customerName" />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>Phone Number</mat-label>
+        <input matInput formControlName="phone" />
+      </mat-form-field>
+    </div>
+
+    <!-- Items -->
+    <div formArrayName="items">
+      <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="billing-grid">
+        <mat-form-field appearance="fill">
+          <mat-label>Medicine</mat-label>
+          <input matInput [matAutocomplete]="auto" formControlName="medicine" placeholder="Search medicine" />
+          <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onMedicineSelected($event.option.value, i)">
+            <mat-option *ngFor="let med of filteredMedicines[i]" [value]="med.medicineName">
+              {{ med.medicineName }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Type</mat-label>
+          <mat-select formControlName="unitType">
+            <mat-option value="units">Units</mat-option>
+            <mat-option value="packets">Packets</mat-option>
+            <mat-option value="tablets">Tablets</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="quantity-wrapper">
+          <mat-form-field appearance="fill">
+            <mat-label>
+              Quantity
+              <span *ngIf="item.get('maxStock')?.value">
+                ({{ item.get('maxStock')?.value }} left)
+              </span>
+            </mat-label>
+            <input matInput type="number" formControlName="quantity" />
+          </mat-form-field>
+
+          <div class="error-text">
+            <ng-container *ngIf="item.get('quantity')?.hasError('exceedsStock')">
+              ⚠️ Quantity exceeds available stock!
+            </ng-container>
+          </div>
+        </div>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Unit Price</mat-label>
+          <input matInput formControlName="unitPrice" type="number" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Discount (%)</mat-label>
+          <input matInput formControlName="discount" type="number" />
+        </mat-form-field>
+
+        <button mat-icon-button color="warn" *ngIf="items.length > 1" (click)="removeItem(i)">
+          <mat-icon>remove_circle</mat-icon>
+        </button>
+      </div>
+
+      <button mat-stroked-button color="primary" type="button" (click)="addItem()">
+        <mat-icon>add_circle</mat-icon>&nbsp; Add Item
+      </button>
+    </div>
+
+    <div class="discount-gst-gap mt-4">
+      <mat-form-field appearance="fill">
+        <mat-label>Total Discount</mat-label>
+        <input matInput [value]="totalDiscount.toFixed(2)" readonly />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>GST (%)</mat-label>
+        <input matInput formControlName="gst" type="number" />
+      </mat-form-field>
+    </div>
+
+    <div class="billing-summary">
+      <h3>Total: ₹{{ generatedTotal.toFixed(2) }}</h3>
+    </div>
+
+    <div class="mt-4">
+      <button mat-raised-button color="primary" type="submit" [disabled]="billingForm.invalid">
+        <mat-icon>check_circle</mat-icon>&nbsp; Submit Bill
+      </button>
+
+      <button mat-raised-button color="warn" type="button" (click)="cancelBill()">
+        <mat-icon>cancel</mat-icon>&nbsp; Cancel
+      </button>
+    </div>
+  </form>
+</div>
